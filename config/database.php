@@ -3,13 +3,17 @@
  * Database Configuration & Connection
  * Using PDO for secure database operations
  */
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 
+$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->load();
 // Database credentials
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3308');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'article');
+define('DB_HOST', $_ENV['DB_HOST']);
+define('DB_PORT', $_ENV['DB_PORT']);
+define('DB_USER', $_ENV['DB_USER']);
+define('DB_PASS', $_ENV['DB_PASS']);
+define('DB_NAME', $_ENV['DB_NAME']);
+
 
 // Create PDO connection
 try {
